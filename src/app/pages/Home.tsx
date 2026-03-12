@@ -1,7 +1,10 @@
 import { ArrowRight, TrendingUp, Package, Award } from 'lucide-react';
 import { Link } from 'react-router';
 import { ProductCard } from '../components/ProductCard';
+import { HeroCarousel } from '../components/HeroCarousel';
+
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { Navbar } from '../components/Navbar';
 
 const featuredProducts = [
   {
@@ -42,150 +45,101 @@ const featuredProducts = [
 
 export default function Home() {
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="relative h-[600px] bg-gradient-to-br from-gray-900 to-black flex items-center">
-        <div className="absolute inset-0 opacity-20">
-          <ImageWithFallback
-            src="https://images.unsplash.com/photo-1634996086190-431e727e490a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbmVha2VycyUyMGNvbGxlY3Rpb24lMjB3YWxsfGVufDF8fHx8MTc3MjU0NjQ1Mnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-            alt="Sneakers Collection"
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h1 className="text-white text-5xl md:text-7xl font-bold mb-6">
-              Nouvelle Collection
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
-                Printemps 2026
-              </span>
-            </h1>
-            <p className="text-gray-300 text-xl mb-8">
-              Découvrez les dernières sneakers tendances et exclusives. 
-              Livraison gratuite dès 100€ d'achat.
-            </p>
-            <Link
-              to="/shop"
-              className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
-            >
-              Découvrir la boutique
-              <ArrowRight size={20} />
-            </Link>
-          </div>
-        </div>
-      </section>
+    <div className="bg-white min-h-screen font-sans selection:bg-[#EAFF00] selection:text-black">
+      <HeroCarousel />
 
-      {/* Features */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center flex-shrink-0">
-              <Package className="text-white" size={24} />
+      {/* Features Section */}
+      <section className="max-w-7xl mx-auto px-4 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="group p-8 rounded-3xl bg-zinc-50 border border-zinc-100 hover:border-[#c91310]/30 transition-all">
+            <div className="w-14 h-14 bg-[#c91310] rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-red-200">
+              <Package size={28} />
             </div>
-            <div>
-              <h3 className="font-semibold mb-2">Livraison Gratuite</h3>
-              <p className="text-gray-600 text-sm">
-                Livraison offerte dès 100€ d'achat partout en France
-              </p>
-            </div>
+            <h3 className="text-xl font-bold text-zinc-900 mb-2 italic">Livraison Express</h3>
+            <p className="text-zinc-500">Offerte dès 100€ d'achat. Recevez vos pépites en 48h maximum.</p>
           </div>
 
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center flex-shrink-0">
-              <Award className="text-white" size={24} />
+          <div className="group p-8 rounded-3xl bg-zinc-50 border border-zinc-100 hover:border-[#c91310]/30 transition-all">
+            <div className="w-14 h-14 bg-zinc-900 rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-zinc-200">
+              <Award size={28} />
             </div>
-            <div>
-              <h3 className="font-semibold mb-2">Authenticité Garantie</h3>
-              <p className="text-gray-600 text-sm">
-                100% authentique. Chaque produit est vérifié par nos experts
-              </p>
-            </div>
+            <h3 className="text-xl font-bold text-zinc-900 mb-2 italic">Authenticité Check</h3>
+            <p className="text-zinc-500">Chaque paire est minutieusement inspectée par nos experts certifiés.</p>
           </div>
 
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center flex-shrink-0">
-              <TrendingUp className="text-white" size={24} />
+          <div className="group p-8 rounded-3xl bg-zinc-50 border border-zinc-100 hover:border-[#c91310]/30 transition-all">
+            <div className="w-14 h-14 bg-[#EAFF00] rounded-2xl flex items-center justify-center text-black mb-6 shadow-lg shadow-lime-100">
+              <TrendingUp size={28} />
             </div>
-            <div>
-              <h3 className="font-semibold mb-2">Retours Faciles</h3>
-              <p className="text-gray-600 text-sm">
-                30 jours pour changer d'avis. Retours gratuits et sans frais
-              </p>
-            </div>
+            <h3 className="text-xl font-bold text-zinc-900 mb-2 italic">Hype du moment</h3>
+            <p className="text-zinc-500">Accédez aux sorties limitées et aux dernières collaborations exclusives.</p>
           </div>
         </div>
       </section>
 
       {/* Featured Products */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section className="max-w-7xl mx-auto px-4 py-16">
         <div className="flex justify-between items-end mb-12">
           <div>
-            <h2 className="text-4xl font-bold mb-2">Sélection du moment</h2>
-            <p className="text-gray-600">Les sneakers les plus populaires cette semaine</p>
+            <h2 className="text-5xl font-black text-zinc-900 tracking-tighter uppercase italic">Drops récents</h2>
+            <p className="text-zinc-500 font-medium">Ne manquez pas les dernières paires arrivées en stock.</p>
           </div>
-          <Link
-            to="/shop"
-            className="hidden md:flex items-center gap-2 text-gray-900 hover:text-gray-700 transition-colors"
-          >
-            Voir tout
-            <ArrowRight size={20} />
+          <Link to="/shop" className="hidden md:flex items-center gap-2 text-[#c91310] font-black hover:translate-x-2 transition-transform">
+            VOIR TOUT <ArrowRight size={20} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {featuredProducts.map((product) => (
-            <ProductCard key={product.id} {...product} />
+            <div key={product.id} className="group relative">
+              <div className="aspect-[4/5] rounded-3xl overflow-hidden bg-zinc-100 mb-4 relative">
+                {product.isNew && (
+                  <span className="absolute top-4 left-4 z-10 bg-[#EAFF00] text-black text-[10px] font-black px-3 py-1 rounded-full uppercase italic">New Drop</span>
+                )}
+                <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                <button className="absolute bottom-4 right-4 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
+                  <ProductCard size={20} className="text-[#c91310]" />
+                </button>
+              </div>
+              <p className="text-zinc-400 text-xs font-bold uppercase tracking-widest">{product.brand}</p>
+              <h3 className="text-zinc-900 font-bold text-lg">{product.name}</h3>
+              <div className="flex items-center gap-3">
+                <span className="text-[#c91310] font-black text-xl">{product.price}€</span>
+                {product.originalPrice && (
+                  <span className="text-zinc-300 line-through text-sm font-medium">{product.originalPrice}€</span>
+                )}
+              </div>
+            </div>
           ))}
-        </div>
-
-        <div className="mt-8 text-center md:hidden">
-          <Link
-            to="/shop"
-            className="inline-flex items-center gap-2 text-gray-900 hover:text-gray-700 transition-colors"
-          >
-            Voir tout
-            <ArrowRight size={20} />
-          </Link>
         </div>
       </section>
 
-      {/* Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="relative h-[400px] bg-gradient-to-r from-purple-600 to-blue-600 rounded-3xl overflow-hidden">
-          <div className="absolute inset-0 flex items-center">
-            <div className="max-w-xl mx-auto text-center px-4">
-              <h2 className="text-white text-4xl md:text-5xl font-bold mb-4">
-                Jusqu'à -50% sur une sélection
-              </h2>
-              <p className="text-white/90 text-lg mb-8">
-                Profitez de nos promotions exclusives sur les plus grandes marques
-              </p>
-              <Link
-                to="/shop?category=promo"
-                className="inline-flex items-center gap-2 bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
-              >
-                Voir les promotions
-                <ArrowRight size={20} />
-              </Link>
-            </div>
+      {/* Banner Promotion */}
+      <section className="max-w-7xl mx-auto px-4 py-20">
+        <div className="relative h-[450px] bg-zinc-900 rounded-[40px] overflow-hidden flex items-center justify-center text-center px-6">
+          <div className="absolute inset-0 opacity-40">
+            <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?q=80&w=1080" className="w-full h-full object-cover" alt="Banner" />
+          </div>
+          <div className="relative z-10 max-w-2xl">
+            <h2 className="text-white text-5xl md:text-7xl font-black mb-6 italic leading-none">DESTOCKAGE <br /> <span className="text-[#EAFF00]">SNEAKERS</span></h2>
+            <p className="text-zinc-300 text-xl mb-10 font-medium">Jusqu'à -50% sur Nike, Jordan et Adidas. <br /> Stocks limités, premier arrivé, premier servi.</p>
+            <Link to="/shop?category=promo" className="inline-flex items-center gap-3 bg-[#c91310] text-white px-12 py-5 rounded-2xl font-black shadow-2xl shadow-red-900/40 hover:bg-red-700 transition-all">
+              EN PROFITER MAINTENANT <ArrowRight size={22} />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Brands */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h2 className="text-3xl font-bold text-center mb-12">Nos marques partenaires</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {['Nike', 'Adidas', 'Jordan', 'New Balance'].map((brand) => (
-            <div
-              key={brand}
-              className="aspect-square bg-gray-100 rounded-2xl flex items-center justify-center hover:bg-gray-200 transition-colors"
-            >
-              <span className="text-2xl font-bold text-gray-400">{brand}</span>
-            </div>
-          ))}
+      {/* Footer Simple */}
+      <footer className="border-t border-zinc-100 py-12 text-center">
+        <div className="flex justify-center items-center gap-2 mb-4">
+          <div className="w-8 h-8 bg-zinc-900 rounded flex items-center justify-center">
+             <span className="text-[#EAFF00] font-bold text-xs">SB</span>
+          </div>
+          <span className="font-black text-xl tracking-tighter">SHOEBOX</span>
         </div>
-      </section>
+        <p className="text-zinc-400 text-sm">© 2026 ShoeBox Ltd. Tous droits réservés.</p>
+      </footer>
     </div>
-  );
+    );
 }
